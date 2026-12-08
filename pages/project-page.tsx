@@ -4,14 +4,10 @@ import { ExternalLinkIcon, FolderKanban } from "lucide-react"; // Added FolderKa
 const Projects = () => {
   const projects = [
     {
-      title: "Echo-Chat",
-      description: "Description of Project 1.",
+      title: "EchoChat",
+      description:
+        "Built a real-time messaging app for private and broadcast conversations using React, TypeScript, Socket.IO, Node.js, Express, and MongoDB. Implemented JWT authentication, OTP verification, and profile management with production-ready REST APIs.",
       link: "https://github.com/dsahani59/Echo-Chat",
-    },
-    {
-      title: "Project 2",
-      description: "Description of Project 2.",
-      link: "#",
     },
   ];
 
@@ -28,9 +24,9 @@ const Projects = () => {
 
       {/* FIX 3: Changed to lg:grid-cols-2 so projects sit side-by-side on desktop */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <div
-            key={index}
+            key={project.title}
             className="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700/50 border-l-4 border-l-primary hover:shadow-md hover:-translate-y-1 transition-[transform,box-shadow] duration-300 flex flex-col motion-reduce:transform-none"
           >
             {/* FIX 5: Removed weird mt-4, aligned items properly */}

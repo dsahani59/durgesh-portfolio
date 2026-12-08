@@ -9,30 +9,44 @@ type Experience = {
   company: string;
   role: string;
   duration: string;
+  companyUrl?: string;
+  contactPerson?: string;
   description: string; // short preview (mobile, collapsed)
   fullDescription: string; // complete text (mobile expanded + sm and up)
+  projects?: { name: string; url: string }[];
 };
 
 const experiences: Experience[] = [
   {
     image: Techaroha,
     company: "Techaroha Solutions Private Limited",
+    companyUrl: "https://techaroha.com/",
+    contactPerson: "Sagar Salunkhe — Co-Founder",
     role: "Software Developer",
     duration: "Jul 2025 - Present",
     description:
-      "Driving key digital initiatives, including the Carbon Plant project and OrbitQR.",
+      "Modernizing Carbon Plant and PlantFirstRegistry with Vite and Tailwind CSS, and building OrbitQR with React and Firebase.",
     fullDescription:
-      "Responsible for driving the development of key digital initiatives, including managing the Carbon Plant project and developing/maintaining OrbitQR, a dynamic public-facing website. Carbon Plant is an organization-level project, while OrbitQR is a public project built for real users.",
+      "Modernized Carbon Plant and PlantFirstRegistry by migrating from Create React App and Material UI to Vite and Tailwind CSS, and introduced TanStack Query, TanStack Router, and reusable table components. Built OrbitQR's full-stack platform for public QR creation using React, Firebase Authentication, Firestore, Cloud Functions, and Storage, with Gemini AI integration, Razorpay subscriptions, Nodemailer, and Bitbucket CI/CD.",
+    projects: [
+      { name: "Carbon Plant", url: "https://carbon-plant.com/" },
+      {
+        name: "PlantFirstRegistry",
+        url: "https://planetfirstregistry.com/",
+      },
+      { name: "OrbitQR", url: "https://orbitqr.com/" },
+    ],
   },
   {
     image: "",
     company: "MakeMyIndia Private Limited",
+    contactPerson: "Gurudeepak Salve — Co-Founder",
     role: "Full-Stack Developer",
     duration: "Jan 2025 - Jun 2025",
     description:
-      "Built a feature-rich tourism platform using the MERN stack during my internship.",
+      "Built a tourism booking platform with React, Bootstrap, Node.js, Express, MongoDB, and third-party APIs.",
     fullDescription:
-      "During my internship as a Full Stack Web Developer at MakeIndia Pvt. Ltd, I was actively involved in building a feature-rich tourism platform using the MERN stack. I developed responsive UI components with React.js and Tailwind Css, designed RESTful APIs with Node.js and Express.js, and handled database operations with MongoDB. My responsibilities also included integrating external APIs, developing end-to-end systems for ticket, bus, and hotel bookings, and fine-tuning the website’s performance for faster load times. I ensured a smooth and consistent user experience across various devices.",
+      "Built a MERN-stack tourism platform, developing responsive interfaces, REST APIs, and ticket, bus, and hotel booking workflows. Integrated external APIs and optimized performance for a smooth experience across devices. Contributed across frontend and backend development, collaborating with the team to deliver dependable booking features and improve the user experience.",
   },
 ];
 
@@ -64,11 +78,27 @@ const ExperienceCard = ({ exp }: { exp: Experience }) => {
         <div className="mb-1 flex flex-col items-start gap-1 sm:mb-3 sm:gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex min-w-0 flex-col gap-0.5 text-left sm:gap-1">
             <h2 className="text-sm font-bold leading-tight text-primary sm:text-lg md:text-xl">
-              {exp.company}
+              {exp.companyUrl ? (
+                <a
+                  href={exp.companyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline-offset-2 hover:underline"
+                >
+                  {exp.company}
+                </a>
+              ) : (
+                exp.company
+              )}
             </h2>
             <span className="text-xs font-semibold text-gray-800 dark:text-gray-200 sm:text-sm md:text-base">
               {exp.role}
             </span>
+            {exp.contactPerson && (
+              <span className="text-xs text-gray-600 dark:text-gray-400">
+                Contact: {exp.contactPerson}
+              </span>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-1">
             <span className="inline-block shrink-0 whitespace-nowrap rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary sm:px-4 sm:py-1.5 sm:text-xs md:text-sm">
@@ -86,6 +116,23 @@ const ExperienceCard = ({ exp }: { exp: Experience }) => {
         <p className="hidden text-sm leading-relaxed text-gray-600 dark:text-gray-400 sm:block">
           {exp.fullDescription}
         </p>
+
+        {exp.projects && (
+          <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs font-semibold">
+            {exp.projects.map((project) => (
+              <li key={project.name}>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline-offset-2 hover:underline"
+                >
+                  {project.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* Mobile-only toggle */}
         <button

@@ -11,7 +11,6 @@ import EducationPage from "@/pages/education-page";
 import ExperiencePage from "@/pages/experience-page";
 import TechnicalSkills from "@/pages/technical-skill-page";
 import Projects from "@/pages/project-page";
-import { toast } from "sonner";
 
 const pages = [
   { id: "section-1", title: "Home", children: <Home /> },
@@ -91,12 +90,6 @@ export default function ScrollTabsPage() {
       section.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
-  const handleDownloadCV = () => {
-    toast("CV download feature is not implemented yet.", {
-      id: "cv-download-toast",
-      description: "This feature will be available soon.",
-    });
-  };
   return (
     <div className="m-0 flex h-dvh w-full flex-col overflow-hidden bg-background p-0 text-secondary">
       {/* 1. Header (Exactly 80px tall) */}
@@ -142,7 +135,9 @@ export default function ScrollTabsPage() {
             ref={(el) => {
               sectionRefs.current[page.id] = el;
             }}
-            className={`snap-start relative flex h-[calc(100dvh-80px)] shrink-0 w-full flex-col items-center justify-center overflow-x-hidden overflow-y-auto bg-background transition-[transform,opacity] duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${
+            className={`snap-start relative flex h-[calc(100dvh-80px)] shrink-0 w-full flex-col items-center ${
+              page.id === "section-2" ? "justify-start pt-0" : "justify-center"
+            } overflow-x-hidden overflow-y-auto bg-background transition-[transform,opacity] duration-700 ease-out motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none ${
               page.id === "section-6" || visibleSections.has(page.id)
                 ? "translate-y-0 opacity-100"
                 : "translate-y-6 opacity-0"
@@ -199,8 +194,9 @@ export default function ScrollTabsPage() {
             </nav>
 
             {/* Resume Button */}
-            <button
-              onClick={handleDownloadCV}
+            <a
+              href="/Durgesh%20Resume.pdf"
+              download="Durgesh Resume.pdf"
               className="group inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:bg-primary/90 hover:shadow-primary/25 hover:shadow-lg motion-reduce:transition-none"
             >
               Resume
@@ -209,7 +205,7 @@ export default function ScrollTabsPage() {
                 aria-hidden="true"
                 className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               />
-            </button>
+            </a>
           </div>
         </div>
       </footer>

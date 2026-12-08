@@ -93,12 +93,12 @@ const SkillCard = ({
         </h2>
 
         {/* Mobile: short preview, full list when expanded */}
-        <p className="break-words text-[11px] font-medium leading-4 text-gray-600 dark:text-gray-400 sm:hidden">
+        <p className="wrap-break-word text-[11px] font-medium leading-4 text-gray-600 dark:text-gray-400 sm:hidden">
           {expanded ? fullList : preview}
         </p>
 
         {/* sm and up: always the complete list */}
-        <p className="hidden break-words text-sm font-medium leading-relaxed text-gray-600 dark:text-gray-400 sm:block md:text-base">
+        <p className="hidden wrap-break-word text-sm font-medium leading-relaxed text-gray-600 dark:text-gray-400 sm:block md:text-base">
           {fullList}
         </p>
 
