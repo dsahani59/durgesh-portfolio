@@ -13,6 +13,7 @@ type Experience = {
   duration: string;
   companyUrl?: string;
   contactPerson?: string;
+  contactUrl?: string;
   description: string;
   fullDescription: string;
   projects?: { name: string; url: string }[];
@@ -24,6 +25,7 @@ const experiences: Experience[] = [
     company: "Techaroha Solutions Private Limited",
     companyUrl: "https://techaroha.com/",
     contactPerson: "Sagar Salunkhe — Co-Founder",
+    contactUrl: "https://www.linkedin.com/in/supersagar/",
     role: "Software Developer",
     duration: "Jul 2025 - Present",
     description:
@@ -113,7 +115,20 @@ function ExperienceItem({ exp, index }: { exp: Experience; index: number }) {
                 </p>
                 {exp.contactPerson && (
                   <p className="mt-0.5 text-xs text-muted">
-                    Contact: {exp.contactPerson}
+                    Contact:{" "}
+                    {exp.contactUrl ? (
+                      <a
+                        href={exp.contactUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-primary hover:underline"
+                      >
+                        <span>{exp.contactPerson}</span>
+                        <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      exp.contactPerson
+                    )}
                   </p>
                 )}
               </div>
